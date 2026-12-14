@@ -11,13 +11,32 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
-import com.google.zxing.integration.android.IntentIntegrator;
-import com.google.zxing.integration.android.IntentResult;
+import com.google.mlkit.vision.barcode.common.Barcode;
+import com.google.mlkit.vision.codescanner.GmsBarcodeScanner;
+import com.google.mlkit.vision.codescanner.GmsBarcodeScannerOptions;
+import com.google.mlkit.vision.codescanner.GmsBarcodeScanning;
 
 import org.json.JSONObject;
 
 public class MainActivity extends Activity {
   private WebView web;
+
+  private void sendJs(final String js) {
+    runOnUiThread(new Runnable() {
+      @Override
+      public void run() {
+        if (web != null) web.evaluateJavascript(js, null);
+      }
+    });
+  }
+
+  private void sendCode(String code) {
+    sendJs("window.onScan && window.onScan(" + (code == null ? "null" : JSONObject.quote(code)) + ")");
+  }
+
+  private void sendError(String msg) {
+    sendJs("window.onScanError && window.onScanError(" + JSONObject.quote(msg == null ? "" : msg) + ")");
+  }
 
   public class Bridge {
     @JavascriptInterface
@@ -25,12 +44,18 @@ public class MainActivity extends Activity {
       runOnUiThread(new Runnable() {
         @Override
         public void run() {
-          IntentIntegrator it = new IntentIntegrator(MainActivity.this);
-          it.setDesiredBarcodeFormats(IntentIntegrator.PRODUCT_CODE_TYPES);
-          it.setPrompt("Vise le code-barres du produit");
-          it.setBeepEnabled(false);
-          it.setOrientationLocked(false);
-          it.initiateScan();
+          try {
+            GmsBarcodeScannerOptions opts = new GmsBarcodeScannerOptions.Builder()
+                .setBarcodeFormats(Barcode.FORMAT_EAN_13, Barcode.FORMAT_EAN_8, Barcode.FORMAT_UPC_A, Barcode.FORMAT_UPC_E)
+                .build();
+            GmsBarcodeScanner scanner = GmsBarcodeScanning.getClient(MainActivity.this, opts);
+            scanner.startScan()
+                .addOnSuccessListener(b -> sendCode(b.getRawValue()))
+                .addOnCanceledListener(() -> sendCode(null))
+                .addOnFailureListener(e -> sendError(e.getMessage()));
+          } catch (Throwable t) {
+            sendError(t.getMessage());
+          }
         }
       });
     }
@@ -59,18 +84,6 @@ public class MainActivity extends Activity {
     setContentView(web);
     if (savedInstanceState != null) web.restoreState(savedInstanceState);
     else web.loadUrl("file:///android_asset/index.html");
-  }
-
-  @Override
-  protected void onActivityResult(int requestCode, int resultCode, Intent data) {
-    IntentResult r = IntentIntegrator.parseActivityResult(requestCode, resultCode, data);
-    if (r != null) {
-      String code = r.getContents();
-      String js = "window.onScan && window.onScan(" + (code == null ? "null" : JSONObject.quote(code)) + ")";
-      web.evaluateJavascript(js, null);
-      return;
-    }
-    super.onActivityResult(requestCode, resultCode, data);
   }
 
   @Override

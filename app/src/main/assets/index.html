@@ -176,9 +176,10 @@ function vCourses(app){
   h+=`<div class="rayon">Chez toi (à racheter s'il n'en reste plus)</div>`+pl.map(card).join('');
  }
  app.innerHTML=h;
- function card(i){const left=i.qty!=null?Math.max(0,i.qty-i.used):null;const n=i.per100;const c=PROD()[i.k];return `<div class="item${b[i.k]?' got':''}"><div class="pic">${picHTML(i)}</div><div><div class="row"><h3>${esc(i.name)}</h3><span class="price">${c&&c.price!=null?esc(eur(c.price)):(i.price!=null?(i.est?'~':'')+esc(eur(i.price)):'')}</span></div><div>${esc(i.buy)}</div>${i.promo?`<div class="promo">${esc(i.promo)}</div>`:''}<div class="nut">Pour 100 ${i.unit==='ml'?'ml':'g'} : ${esc(fr(n.kcal))} kcal · ${esc(fr(n.p))} g prot. · ${esc(fr(n.l))} g lip. · ${esc(fr(n.g))} g gluc.</div><div class="nut">Utilisé cette semaine : ${esc(fmtQ(i,i.used))}${left!=null?' · reste '+esc(fmtQ(i,left)):''}</div>${c?`<div class="mine">Ton produit : <b>${esc(c.name)}</b>${c.price!=null?' · vrai prix':''}${c.factor!==1?' · grammages ajustés (×'+esc(fr(Math.round(c.factor*100)/100))+')':''}</div>`:''}<div class="row" style="justify-content:flex-start;align-items:center">${HAS_SCAN?`<button class="scanbtn" data-scan="${esc(i.k)}">📷 Scanner</button>`:''}${i.store!=='placard'?`<label class="tick"><input type="checkbox" data-buy="${esc(i.k)}" ${b[i.k]?'checked':''} ${S.checksReady?'':'disabled'}>Dans le panier</label>`:''}</div></div></div>`}
+ function card(i){const left=i.qty!=null?Math.max(0,i.qty-i.used):null;const n=i.per100;const c=PROD()[i.k];return `<div class="item${b[i.k]?' got':''}"><div class="pic">${picHTML(i)}</div><div><div class="row"><h3>${esc(i.name)}</h3><span class="price">${c&&c.price!=null?esc(eur(c.price)):(i.price!=null?(i.est?'~':'')+esc(eur(i.price)):'')}</span></div><div>${esc(i.buy)}</div>${i.promo?`<div class="promo">${esc(i.promo)}</div>`:''}<div class="nut">Pour 100 ${i.unit==='ml'?'ml':'g'} : ${esc(fr(n.kcal))} kcal · ${esc(fr(n.p))} g prot. · ${esc(fr(n.l))} g lip. · ${esc(fr(n.g))} g gluc.</div><div class="nut">Utilisé cette semaine : ${esc(fmtQ(i,i.used))}${left!=null?' · reste '+esc(fmtQ(i,left)):''}</div>${c?`<div class="mine">Ton produit : <b>${esc(c.name)}</b>${c.price!=null?' · vrai prix':''}${c.factor!==1?' · grammages ajustés (×'+esc(fr(Math.round(c.factor*100)/100))+')':''}</div>`:''}<div class="row" style="justify-content:flex-start;align-items:center">${HAS_SCAN?`<button class="scanbtn" data-scan="${esc(i.k)}">📷 Scanner</button>`:''}<button class="scanbtn" data-code="${esc(i.k)}" aria-label="Taper le code-barres">⌨️</button>${i.store!=='placard'?`<label class="tick"><input type="checkbox" data-buy="${esc(i.k)}" ${b[i.k]?'checked':''} ${S.checksReady?'':'disabled'}>Dans le panier</label>`:''}</div></div></div>`}
  app.querySelectorAll('[data-shop]').forEach(x=>x.addEventListener('click',()=>{S.shop=x.dataset.shop;render()}));
  app.querySelectorAll('[data-scan]').forEach(x=>x.addEventListener('click',()=>startScan(x.dataset.scan)));
+ app.querySelectorAll('[data-code]').forEach(x=>x.addEventListener('click',()=>manualCode(x.dataset.code,'')));
  app.querySelectorAll('[data-buy]').forEach(c=>c.addEventListener('change',()=>{const v={...(S.checks.bought||{})};if(c.checked)v[c.dataset.buy]=true;else delete v[c.dataset.buy];S.checks={...S.checks,bought:v};saveChecks();render()}));
 }
 
@@ -254,7 +255,12 @@ async function syncStock(){
 }
 var HAS_SCAN=!!(window.Android&&window.Android.scan);
 let scanFor=null;
-function startScan(k){scanFor=k;try{window.Android.scan()}catch(e){}}
+function startScan(k){scanFor=k;try{window.Android.scan()}catch(e){manualCode(k,"Le scan n'a pas pu démarrer.")}}
+function manualCode(k,msg){scanFor=k;const it=S.week&&S.week.items.find(i=>i.k===k);
+ const d=sheet(`<h3>${esc(it?it.name:'Produit')}</h3>${msg?`<p class="promo">${esc(msg)}</p>`:''}<p>Tape les chiffres écrits sous le code-barres (8 ou 13 chiffres).</p><div class="qty"><input id="mc" type="text" inputmode="numeric" autocomplete="off" placeholder="3250390000000" style="width:100%"></div><div class="btns"><button class="btn" id="mcok">Vérifier ce produit</button><button class="btn ghost" id="mccancel">Annuler</button></div>`);
+ d.querySelector('#mcok').onclick=()=>{const c=String(d.querySelector('#mc').value).replace(/\D/g,'');if(c.length>=8)window.onScan(c)};
+ d.querySelector('#mccancel').onclick=closeSheet;}
+window.onScanError=msg=>{if(scanFor)manualCode(scanFor,"Le scan n'a pas marché"+(msg?' ('+msg+')':'')+". Tu peux taper le code à la place.")};
 function sheet(html){closeSheet();const d=document.createElement('div');d.className='sheet';d.id='sheet';d.innerHTML='<div>'+html+'</div>';d.addEventListener('click',e=>{if(e.target===d)closeSheet()});document.body.appendChild(d);return d}
 function closeSheet(){const o=document.getElementById('sheet');if(o)o.remove()}
 const num=v=>{const n=Number(v);return Number.isFinite(n)?n:null};
