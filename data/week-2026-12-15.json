@@ -861,7 +861,8 @@
    "alt": {
     "store": "kehl",
     "text": "Magerquark 4 × 500 g (~4,76 €) : 60 g de quark + un peu de lait remplacent 100 g de fromage blanc"
-   }
+   },
+   "units": 3
   },
   {
    "k": "lait",
@@ -885,7 +886,8 @@
    "alt": {
     "store": "kehl",
     "text": "1 L (~0,95 €)"
-   }
+   },
+   "units": 1
   },
   {
    "k": "oeuf",
@@ -911,7 +913,8 @@
     "text": "10 œufs (~2,50 €)"
    },
    "piece": 60,
-   "pieceName": "œuf"
+   "pieceName": "œuf",
+   "units": 1
   },
   {
    "k": "dinde",
@@ -931,7 +934,8 @@
     "l": 1.5,
     "g": 0
    },
-   "used": 800
+   "used": 800,
+   "units": 1
   },
   {
    "k": "hache5",
@@ -951,7 +955,8 @@
     "l": 5,
     "g": 0
    },
-   "used": 250
+   "used": 250,
+   "units": 1
   },
   {
    "k": "sardine",
@@ -971,7 +976,8 @@
     "l": 12.5,
     "g": 0
    },
-   "used": 90
+   "used": 90,
+   "units": 1
   },
   {
    "k": "maquereau",
@@ -991,7 +997,8 @@
     "l": 12,
     "g": 0
    },
-   "used": 120
+   "used": 120,
+   "units": 1
   },
   {
    "k": "epinards",
@@ -1011,7 +1018,8 @@
     "l": 0.4,
     "g": 1.5
    },
-   "used": 300
+   "used": 300,
+   "units": 1
   },
   {
    "k": "leg",
@@ -1031,7 +1039,8 @@
     "l": 0.3,
     "g": 5
    },
-   "used": 600
+   "used": 600,
+   "units": 1
   },
   {
    "k": "lentilles",
@@ -1055,7 +1064,8 @@
    "alt": {
     "store": "prointer",
     "text": "En vrac, compare le prix au kilo"
-   }
+   },
+   "units": 1
   },
   {
    "k": "tomconc",
@@ -1075,7 +1085,8 @@
     "l": 0.2,
     "g": 4
    },
-   "used": 790
+   "used": 790,
+   "units": 2
   },
   {
    "k": "avoine",
@@ -1099,7 +1110,8 @@
    "alt": {
     "store": "kehl",
     "text": "500 g (~0,69 €)"
-   }
+   },
+   "units": 1
   },
   {
    "k": "pain",
@@ -1123,7 +1135,8 @@
    "alt": {
     "store": "kehl",
     "text": "Toast complet 750 g (~1,19 €)"
-   }
+   },
+   "units": 1
   },
   {
    "k": "noix",
@@ -1143,7 +1156,8 @@
     "l": 65,
     "g": 7
    },
-   "used": 110
+   "used": 110,
+   "units": 1
   },
   {
    "k": "cannelle",
@@ -1163,7 +1177,8 @@
     "l": 1.2,
     "g": 55
    },
-   "used": 16
+   "used": 16,
+   "units": 1
   },
   {
    "k": "pomme",
@@ -1183,7 +1198,8 @@
     "l": 0.2,
     "g": 12
    },
-   "used": 1500
+   "used": 1500,
+   "units": 1
   },
   {
    "k": "carotte",
@@ -1203,7 +1219,8 @@
     "l": 0.2,
     "g": 8
    },
-   "used": 720
+   "used": 720,
+   "units": 1
   },
   {
    "k": "pdt",
@@ -1223,7 +1240,8 @@
     "l": 0.1,
     "g": 17
    },
-   "used": 550
+   "used": 550,
+   "units": 1
   },
   {
    "k": "chou",
@@ -1243,7 +1261,8 @@
     "l": 0.1,
     "g": 4
    },
-   "used": 400
+   "used": 400,
+   "units": 1
   },
   {
    "k": "riz",
@@ -1263,7 +1282,8 @@
     "l": 1,
     "g": 78
    },
-   "used": 225
+   "used": 225,
+   "units": 1
   },
   {
    "k": "pates",
@@ -1283,7 +1303,8 @@
     "l": 2.5,
     "g": 64
    },
-   "used": 140
+   "used": 140,
+   "units": 1
   },
   {
    "k": "oignon",
@@ -1307,7 +1328,8 @@
    "alt": {
     "store": "prointer",
     "text": "En vrac"
-   }
+   },
+   "units": 1
   },
   {
    "k": "huile",
@@ -1327,7 +1349,8 @@
     "l": 100,
     "g": 0
    },
-   "used": 79
+   "used": 79,
+   "units": 1
   }
  ],
  "tips": [
