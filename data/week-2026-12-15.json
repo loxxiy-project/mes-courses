@@ -1,0 +1,1339 @@
+{
+ "id": "2026-12-15",
+ "label": "Du mardi 15 au samedi 19 décembre",
+ "start": "2026-12-15",
+ "end": "2026-12-19",
+ "targets": {
+  "kcal": 2100,
+  "p": 155
+ },
+ "total": 42.88,
+ "budgetNote": "~43 € au Lidl pour 5 jours, dont ~6 € qui restent en stock pour la semaine suivante.",
+ "stores": [
+  {
+   "id": "lidl",
+   "name": "Lidl Meinau",
+   "addr": "8 rue des Frères Eberts",
+   "note": "Fermé le dimanche. Promos souvent avec Lidl Plus."
+  },
+  {
+   "id": "kehl",
+   "name": "Lidl ou Aldi à Kehl",
+   "addr": "Kehl (tram D)",
+   "note": "Seulement si ta mère y va : quark, œufs, avoine, lait et pain moins chers."
+  },
+  {
+   "id": "prointer",
+   "name": "Pro-Inter Meinau",
+   "addr": "105 rue de la Plaine des Bouchers",
+   "note": "Ouvert le dimanche de 9 h à 13 h 30. Épices et légumineuses en vrac."
+  },
+  {
+   "id": "placard",
+   "name": "Chez toi",
+   "addr": "",
+   "note": "À racheter seulement s'il n'en reste plus."
+  }
+ ],
+ "prep": {
+  "when": "Mardi soir (~45 min)",
+  "steps": [
+   "Dinde (1 kg) : coupe-la en 5 portions de 200 g. Tu en cuis une le midi.",
+   "Le soir, cuis-en 2 pour mercredi et jeudi (poêle, paprika, ail, sel, 10-12 min, jusqu'à ce que le centre ne soit plus rosé).",
+   "Congèle les 2 dernières crues : une pour samedi, une pour la semaine prochaine.",
+   "Dahl ×3 : fais revenir 120 g d'oignon dans 25 g d'huile avec 2 c. à café de curry et 1 de cumin.",
+   "Ajoute 210 g de lentilles corail rincées, 300 g de carottes en rondelles, 1 boîte de tomates concassées et ~600 ml d'eau, puis laisse cuire 20 min.",
+   "Ajoute 300 g d'épinards surgelés 5 min et sale. Mange-le mardi soir et vendredi midi, et congèle la 3e portion.",
+   "Mets tout au frigo dans les 2 h. Ce qui est cuit se garde 3 jours."
+  ]
+ },
+ "days": [
+  {
+   "date": "2026-12-15",
+   "label": "Mardi 15",
+   "type": "Séance",
+   "meals": [
+    {
+     "slot": "Petit-déj",
+     "name": "Porridge pomme-cannelle",
+     "ing": [
+      {
+       "k": "avoine",
+       "g": 50
+      },
+      {
+       "k": "lait",
+       "g": 250
+      },
+      {
+       "k": "fb0",
+       "g": 200
+      },
+      {
+       "k": "pomme",
+       "g": 150
+      },
+      {
+       "k": "noix",
+       "g": 20
+      },
+      {
+       "k": "cannelle",
+       "g": 2
+      }
+     ],
+     "steps": [
+      "Cuis 50 g de flocons dans 250 ml de lait, 2-3 min au micro-ondes (remue à mi-cuisson).",
+      "Râpe la pomme dessus et ajoute 1 c. à café de cannelle (2 g).",
+      "Mélange 200 g de fromage blanc, puis parsème 20 g de noix."
+     ],
+     "id": "2026-12-15-0",
+     "kcal": 611,
+     "p": 33,
+     "l": 21,
+     "gl": 70
+    },
+    {
+     "slot": "Midi",
+     "name": "Dinde poêlée, riz et haricots verts",
+     "ing": [
+      {
+       "k": "dinde",
+       "g": 200
+      },
+      {
+       "k": "riz",
+       "g": 60
+      },
+      {
+       "k": "leg",
+       "g": 200
+      },
+      {
+       "k": "huile",
+       "g": 10
+      }
+     ],
+     "steps": [
+      "Lance 60 g de riz.",
+      "Coupe 200 g de dinde en lamelles, poêle 8-10 min avec 10 g d'huile, paprika et sel.",
+      "Haricots verts 6 min au micro-ondes avec un fond d'eau."
+     ],
+     "id": "2026-12-15-1",
+     "kcal": 587,
+     "p": 57,
+     "l": 14,
+     "gl": 57
+    },
+    {
+     "slot": "Collation",
+     "name": "Fromage blanc, pomme et noix",
+     "ing": [
+      {
+       "k": "fb0",
+       "g": 250
+      },
+      {
+       "k": "pomme",
+       "g": 150
+      },
+      {
+       "k": "noix",
+       "g": 10
+      },
+      {
+       "k": "cannelle",
+       "g": 2
+      }
+     ],
+     "steps": [
+      "Mets 250 g de fromage blanc dans un bol.",
+      "Ajoute 1 pomme coupée en dés et 1 c. à café de cannelle (2 g).",
+      "Parsème 10 g de noix concassées."
+     ],
+     "id": "2026-12-15-2",
+     "kcal": 266,
+     "p": 21,
+     "l": 7,
+     "gl": 30
+    },
+    {
+     "slot": "Dîner",
+     "name": "Dahl de lentilles façon raïta",
+     "ing": [
+      {
+       "k": "lentilles",
+       "g": 70
+      },
+      {
+       "k": "carotte",
+       "g": 100
+      },
+      {
+       "k": "epinards",
+       "g": 100
+      },
+      {
+       "k": "tomconc",
+       "g": 130
+      },
+      {
+       "k": "oignon",
+       "g": 40
+      },
+      {
+       "k": "huile",
+       "g": 8
+      },
+      {
+       "k": "riz",
+       "g": 40
+      },
+      {
+       "k": "fb0",
+       "g": 150
+      }
+     ],
+     "steps": [
+      "Réchauffe 1 portion de dahl (préparé ce soir, voir la meal prep).",
+      "Sers avec 40 g de riz.",
+      "Dessus : 150 g de fromage blanc avec cumin et sel."
+     ],
+     "id": "2026-12-15-3",
+     "kcal": 636,
+     "p": 37,
+     "l": 10,
+     "gl": 90
+    }
+   ],
+   "kcal": 2100,
+   "p": 148,
+   "l": 52,
+   "gl": 247
+  },
+  {
+   "date": "2026-12-16",
+   "label": "Mercredi 16",
+   "type": "Repos ou boxe",
+   "meals": [
+    {
+     "slot": "Petit-déj",
+     "name": "Œufs brouillés et tartines",
+     "ing": [
+      {
+       "k": "oeuf",
+       "g": 180
+      },
+      {
+       "k": "pain",
+       "g": 80
+      },
+      {
+       "k": "fb0",
+       "g": 200
+      },
+      {
+       "k": "pomme",
+       "g": 150
+      }
+     ],
+     "steps": [
+      "Bats 3 œufs avec sel et poivre, puis cuis-les à feu doux en remuant (3 min).",
+      "Grille 80 g de pain complet.",
+      "À côté : 200 g de fromage blanc et 1 pomme."
+     ],
+     "id": "2026-12-16-0",
+     "kcal": 622,
+     "p": 45,
+     "l": 21,
+     "gl": 63
+    },
+    {
+     "slot": "Midi",
+     "name": "Dinde, riz et salade chou-carotte",
+     "ing": [
+      {
+       "k": "dinde",
+       "g": 200
+      },
+      {
+       "k": "riz",
+       "g": 75
+      },
+      {
+       "k": "chou",
+       "g": 150
+      },
+      {
+       "k": "carotte",
+       "g": 100
+      },
+      {
+       "k": "huile",
+       "g": 10
+      }
+     ],
+     "steps": [
+      "Réchauffe la dinde cuite hier et 75 g de riz cuit.",
+      "Émince 150 g de chou, râpe 100 g de carotte.",
+      "Assaisonne avec 10 g d'huile, vinaigre et moutarde."
+     ],
+     "id": "2026-12-16-1",
+     "kcal": 649,
+     "p": 56,
+     "l": 14,
+     "gl": 72
+    },
+    {
+     "slot": "Collation",
+     "name": "Fromage blanc, pomme et noix",
+     "ing": [
+      {
+       "k": "fb0",
+       "g": 250
+      },
+      {
+       "k": "pomme",
+       "g": 150
+      },
+      {
+       "k": "noix",
+       "g": 10
+      },
+      {
+       "k": "cannelle",
+       "g": 2
+      }
+     ],
+     "steps": [
+      "Mets 250 g de fromage blanc dans un bol.",
+      "Ajoute 1 pomme coupée en dés et 1 c. à café de cannelle (2 g).",
+      "Parsème 10 g de noix concassées."
+     ],
+     "id": "2026-12-16-2",
+     "kcal": 266,
+     "p": 21,
+     "l": 7,
+     "gl": 30
+    },
+    {
+     "slot": "Dîner",
+     "name": "Tartines sardines et salade",
+     "ing": [
+      {
+       "k": "sardine",
+       "g": 90
+      },
+      {
+       "k": "pain",
+       "g": 80
+      },
+      {
+       "k": "chou",
+       "g": 100
+      },
+      {
+       "k": "carotte",
+       "g": 100
+      },
+      {
+       "k": "huile",
+       "g": 5
+      },
+      {
+       "k": "fb0",
+       "g": 150
+      }
+     ],
+     "steps": [
+      "Écrase la boîte de sardines égouttée avec de la moutarde.",
+      "Tartine sur 80 g de pain complet grillé.",
+      "Salade : 100 g de chou + 100 g de carotte, 5 g d'huile, vinaigre.",
+      "Dessert : 150 g de fromage blanc."
+     ],
+     "id": "2026-12-16-3",
+     "kcal": 569,
+     "p": 42,
+     "l": 19,
+     "gl": 54
+    }
+   ],
+   "kcal": 2106,
+   "p": 164,
+   "l": 61,
+   "gl": 219
+  },
+  {
+   "date": "2026-12-17",
+   "label": "Jeudi 17",
+   "type": "Séance",
+   "meals": [
+    {
+     "slot": "Petit-déj",
+     "name": "Porridge pomme-cannelle",
+     "ing": [
+      {
+       "k": "avoine",
+       "g": 50
+      },
+      {
+       "k": "lait",
+       "g": 250
+      },
+      {
+       "k": "fb0",
+       "g": 200
+      },
+      {
+       "k": "pomme",
+       "g": 150
+      },
+      {
+       "k": "noix",
+       "g": 20
+      },
+      {
+       "k": "cannelle",
+       "g": 2
+      }
+     ],
+     "steps": [
+      "Cuis 50 g de flocons dans 250 ml de lait, 2-3 min au micro-ondes (remue à mi-cuisson).",
+      "Râpe la pomme dessus et ajoute 1 c. à café de cannelle (2 g).",
+      "Mélange 200 g de fromage blanc, puis parsème 20 g de noix."
+     ],
+     "id": "2026-12-17-0",
+     "kcal": 611,
+     "p": 33,
+     "l": 21,
+     "gl": 70
+    },
+    {
+     "slot": "Midi",
+     "name": "Dinde, pommes de terre et haricots verts",
+     "ing": [
+      {
+       "k": "dinde",
+       "g": 200
+      },
+      {
+       "k": "pdt",
+       "g": 250
+      },
+      {
+       "k": "leg",
+       "g": 200
+      },
+      {
+       "k": "huile",
+       "g": 10
+      }
+     ],
+     "steps": [
+      "Coupe 250 g de pommes de terre en dés, 7 min au micro-ondes à couvert.",
+      "Réchauffe la dinde et les haricots verts.",
+      "Arrose de 10 g d'huile, sel, poivre."
+     ],
+     "id": "2026-12-17-1",
+     "kcal": 574,
+     "p": 57,
+     "l": 14,
+     "gl": 52
+    },
+    {
+     "slot": "Collation",
+     "name": "Fromage blanc, pomme et noix",
+     "ing": [
+      {
+       "k": "fb0",
+       "g": 250
+      },
+      {
+       "k": "pomme",
+       "g": 150
+      },
+      {
+       "k": "noix",
+       "g": 10
+      },
+      {
+       "k": "cannelle",
+       "g": 2
+      }
+     ],
+     "steps": [
+      "Mets 250 g de fromage blanc dans un bol.",
+      "Ajoute 1 pomme coupée en dés et 1 c. à café de cannelle (2 g).",
+      "Parsème 10 g de noix concassées."
+     ],
+     "id": "2026-12-17-2",
+     "kcal": 266,
+     "p": 21,
+     "l": 7,
+     "gl": 30
+    },
+    {
+     "slot": "Dîner",
+     "name": "Bolo bœuf-lentilles",
+     "ing": [
+      {
+       "k": "hache5",
+       "g": 125
+      },
+      {
+       "k": "lentilles",
+       "g": 40
+      },
+      {
+       "k": "tomconc",
+       "g": 200
+      },
+      {
+       "k": "oignon",
+       "g": 40
+      },
+      {
+       "k": "carotte",
+       "g": 60
+      },
+      {
+       "k": "huile",
+       "g": 5
+      },
+      {
+       "k": "pates",
+       "g": 70
+      }
+     ],
+     "steps": [
+      "Pour 2 portions : fais revenir 80 g d'oignon dans 10 g d'huile.",
+      "Ajoute les 2 steaks (250 g) émiettés, 80 g de lentilles corail, 120 g de carotte râpée, 1 boîte de tomates et 150 ml d'eau.",
+      "Laisse mijoter 12 min avec de l'origan.",
+      "Sers 1 portion avec 70 g de pâtes. Garde l'autre au frigo pour samedi."
+     ],
+     "id": "2026-12-17-3",
+     "kcal": 673,
+     "p": 48,
+     "l": 14,
+     "gl": 81
+    }
+   ],
+   "kcal": 2124,
+   "p": 159,
+   "l": 56,
+   "gl": 233
+  },
+  {
+   "date": "2026-12-18",
+   "label": "Vendredi 18",
+   "type": "Repos ou boxe",
+   "note": "Ce soir : passe la portion de dinde de samedi du congélateur au frigo.",
+   "meals": [
+    {
+     "slot": "Petit-déj",
+     "name": "Œufs brouillés et tartines",
+     "ing": [
+      {
+       "k": "oeuf",
+       "g": 180
+      },
+      {
+       "k": "pain",
+       "g": 80
+      },
+      {
+       "k": "fb0",
+       "g": 200
+      },
+      {
+       "k": "pomme",
+       "g": 150
+      }
+     ],
+     "steps": [
+      "Bats 3 œufs avec sel et poivre, puis cuis-les à feu doux en remuant (3 min).",
+      "Grille 80 g de pain complet.",
+      "À côté : 200 g de fromage blanc et 1 pomme."
+     ],
+     "id": "2026-12-18-0",
+     "kcal": 622,
+     "p": 45,
+     "l": 21,
+     "gl": 63
+    },
+    {
+     "slot": "Midi",
+     "name": "Dahl et œufs durs",
+     "ing": [
+      {
+       "k": "lentilles",
+       "g": 70
+      },
+      {
+       "k": "carotte",
+       "g": 100
+      },
+      {
+       "k": "epinards",
+       "g": 100
+      },
+      {
+       "k": "tomconc",
+       "g": 130
+      },
+      {
+       "k": "oignon",
+       "g": 40
+      },
+      {
+       "k": "huile",
+       "g": 8
+      },
+      {
+       "k": "oeuf",
+       "g": 120
+      },
+      {
+       "k": "fb0",
+       "g": 100
+      }
+     ],
+     "steps": [
+      "Réchauffe la 2e portion de dahl.",
+      "2 œufs durs (10 min dans l'eau bouillante).",
+      "Dessert : 100 g de fromage blanc."
+     ],
+     "id": "2026-12-18-1",
+     "kcal": 638,
+     "p": 45,
+     "l": 22,
+     "gl": 58
+    },
+    {
+     "slot": "Collation",
+     "name": "Fromage blanc, pomme et noix",
+     "ing": [
+      {
+       "k": "fb0",
+       "g": 250
+      },
+      {
+       "k": "pomme",
+       "g": 150
+      },
+      {
+       "k": "noix",
+       "g": 10
+      },
+      {
+       "k": "cannelle",
+       "g": 2
+      }
+     ],
+     "steps": [
+      "Mets 250 g de fromage blanc dans un bol.",
+      "Ajoute 1 pomme coupée en dés et 1 c. à café de cannelle (2 g).",
+      "Parsème 10 g de noix concassées."
+     ],
+     "id": "2026-12-18-2",
+     "kcal": 266,
+     "p": 21,
+     "l": 7,
+     "gl": 30
+    },
+    {
+     "slot": "Dîner",
+     "name": "Maquereau, pommes de terre et haricots verts",
+     "ing": [
+      {
+       "k": "maquereau",
+       "g": 120
+      },
+      {
+       "k": "pdt",
+       "g": 300
+      },
+      {
+       "k": "leg",
+       "g": 200
+      }
+     ],
+     "steps": [
+      "300 g de pommes de terre en dés, 7-8 min au micro-ondes.",
+      "Haricots verts 6 min au micro-ondes.",
+      "Ajoute la boîte de maquereau et de la moutarde."
+     ],
+     "id": "2026-12-18-3",
+     "kcal": 538,
+     "p": 36,
+     "l": 15,
+     "gl": 61
+    }
+   ],
+   "kcal": 2064,
+   "p": 147,
+   "l": 65,
+   "gl": 212
+  },
+  {
+   "date": "2026-12-19",
+   "label": "Samedi 19",
+   "type": "Séance",
+   "meals": [
+    {
+     "slot": "Petit-déj",
+     "name": "Porridge pomme-cannelle",
+     "ing": [
+      {
+       "k": "avoine",
+       "g": 50
+      },
+      {
+       "k": "lait",
+       "g": 250
+      },
+      {
+       "k": "fb0",
+       "g": 200
+      },
+      {
+       "k": "pomme",
+       "g": 150
+      },
+      {
+       "k": "noix",
+       "g": 20
+      },
+      {
+       "k": "cannelle",
+       "g": 2
+      }
+     ],
+     "steps": [
+      "Cuis 50 g de flocons dans 250 ml de lait, 2-3 min au micro-ondes (remue à mi-cuisson).",
+      "Râpe la pomme dessus et ajoute 1 c. à café de cannelle (2 g).",
+      "Mélange 200 g de fromage blanc, puis parsème 20 g de noix."
+     ],
+     "id": "2026-12-19-0",
+     "kcal": 611,
+     "p": 33,
+     "l": 21,
+     "gl": 70
+    },
+    {
+     "slot": "Midi",
+     "name": "Dinde et chou-carottes sautés",
+     "ing": [
+      {
+       "k": "dinde",
+       "g": 200
+      },
+      {
+       "k": "chou",
+       "g": 150
+      },
+      {
+       "k": "carotte",
+       "g": 100
+      },
+      {
+       "k": "huile",
+       "g": 10
+      },
+      {
+       "k": "riz",
+       "g": 50
+      }
+     ],
+     "steps": [
+      "Lance 50 g de riz.",
+      "Poêle la dinde décongelée en lamelles (8-10 min).",
+      "Ajoute 150 g de chou émincé et 100 g de carotte, 10 g d'huile et du cumin, 5 min."
+     ],
+     "id": "2026-12-19-1",
+     "kcal": 560,
+     "p": 54,
+     "l": 14,
+     "gl": 53
+    },
+    {
+     "slot": "Collation",
+     "name": "Fromage blanc, pomme et noix",
+     "ing": [
+      {
+       "k": "fb0",
+       "g": 250
+      },
+      {
+       "k": "pomme",
+       "g": 150
+      },
+      {
+       "k": "noix",
+       "g": 10
+      },
+      {
+       "k": "cannelle",
+       "g": 2
+      }
+     ],
+     "steps": [
+      "Mets 250 g de fromage blanc dans un bol.",
+      "Ajoute 1 pomme coupée en dés et 1 c. à café de cannelle (2 g).",
+      "Parsème 10 g de noix concassées."
+     ],
+     "id": "2026-12-19-2",
+     "kcal": 266,
+     "p": 21,
+     "l": 7,
+     "gl": 30
+    },
+    {
+     "slot": "Dîner",
+     "name": "Bolo bœuf-lentilles (2e portion)",
+     "ing": [
+      {
+       "k": "hache5",
+       "g": 125
+      },
+      {
+       "k": "lentilles",
+       "g": 40
+      },
+      {
+       "k": "tomconc",
+       "g": 200
+      },
+      {
+       "k": "oignon",
+       "g": 40
+      },
+      {
+       "k": "carotte",
+       "g": 60
+      },
+      {
+       "k": "huile",
+       "g": 5
+      },
+      {
+       "k": "pates",
+       "g": 70
+      }
+     ],
+     "steps": [
+      "Réchauffe la 2e portion de bolo.",
+      "Sers avec 70 g de pâtes."
+     ],
+     "id": "2026-12-19-3",
+     "kcal": 673,
+     "p": 48,
+     "l": 14,
+     "gl": 81
+    }
+   ],
+   "kcal": 2110,
+   "p": 156,
+   "l": 56,
+   "gl": 234
+  }
+ ],
+ "items": [
+  {
+   "k": "fb0",
+   "name": "Fromage blanc 0 %",
+   "emoji": "🥣",
+   "rayon": "Frais",
+   "store": "lidl",
+   "buy": "3 pots de 1 kg",
+   "qty": 3000,
+   "unit": "g",
+   "price": 5.7,
+   "est": true,
+   "promo": null,
+   "per100": {
+    "kcal": 46,
+    "p": 7.5,
+    "l": 0.1,
+    "g": 4
+   },
+   "used": 2650,
+   "alt": {
+    "store": "kehl",
+    "text": "Magerquark 4 × 500 g (~4,76 €) : 60 g de quark + un peu de lait remplacent 100 g de fromage blanc"
+   }
+  },
+  {
+   "k": "lait",
+   "name": "Lait demi-écrémé",
+   "emoji": "🥛",
+   "rayon": "Frais",
+   "store": "lidl",
+   "buy": "1 bouteille de 1 L",
+   "qty": 1000,
+   "unit": "ml",
+   "price": 1.05,
+   "est": true,
+   "promo": null,
+   "per100": {
+    "kcal": 46,
+    "p": 3.3,
+    "l": 1.6,
+    "g": 4.8
+   },
+   "used": 750,
+   "alt": {
+    "store": "kehl",
+    "text": "1 L (~0,95 €)"
+   }
+  },
+  {
+   "k": "oeuf",
+   "name": "Œufs",
+   "emoji": "🥚",
+   "rayon": "Frais",
+   "store": "lidl",
+   "buy": "Boîte de 12",
+   "qty": 720,
+   "unit": "g",
+   "price": 3.2,
+   "est": true,
+   "promo": null,
+   "per100": {
+    "kcal": 140,
+    "p": 12.5,
+    "l": 10,
+    "g": 0.5
+   },
+   "used": 480,
+   "alt": {
+    "store": "kehl",
+    "text": "10 œufs (~2,50 €)"
+   },
+   "piece": 60,
+   "pieceName": "œuf"
+  },
+  {
+   "k": "dinde",
+   "name": "Filet de dinde",
+   "emoji": "🍗",
+   "rayon": "Viande & poisson",
+   "store": "lidl",
+   "buy": "Barquette de 1 kg",
+   "qty": 1000,
+   "unit": "g",
+   "price": 8.99,
+   "est": false,
+   "promo": "−15 % jusqu'au 16/12",
+   "per100": {
+    "kcal": 107,
+    "p": 23.5,
+    "l": 1.5,
+    "g": 0
+   },
+   "used": 800
+  },
+  {
+   "k": "hache5",
+   "name": "Steak haché 5 %",
+   "emoji": "🥩",
+   "rayon": "Viande & poisson",
+   "store": "lidl",
+   "buy": "2 × 125 g",
+   "qty": 250,
+   "unit": "g",
+   "price": 3.3,
+   "est": true,
+   "promo": null,
+   "per100": {
+    "kcal": 125,
+    "p": 21,
+    "l": 5,
+    "g": 0
+   },
+   "used": 250
+  },
+  {
+   "k": "sardine",
+   "name": "Sardines à l'huile",
+   "emoji": "🐟",
+   "rayon": "Viande & poisson",
+   "store": "lidl",
+   "buy": "1 boîte (~90 g égouttées)",
+   "qty": 90,
+   "unit": "g",
+   "price": 1.2,
+   "est": true,
+   "promo": null,
+   "per100": {
+    "kcal": 210,
+    "p": 24,
+    "l": 12.5,
+    "g": 0
+   },
+   "used": 90
+  },
+  {
+   "k": "maquereau",
+   "name": "Filets de maquereau au naturel",
+   "emoji": "🐟",
+   "rayon": "Viande & poisson",
+   "store": "lidl",
+   "buy": "1 boîte (~120 g égouttés)",
+   "qty": 120,
+   "unit": "g",
+   "price": 1.5,
+   "est": true,
+   "promo": null,
+   "per100": {
+    "kcal": 190,
+    "p": 21,
+    "l": 12,
+    "g": 0
+   },
+   "used": 120
+  },
+  {
+   "k": "epinards",
+   "name": "Épinards en galets",
+   "emoji": "🥬",
+   "rayon": "Surgelés",
+   "store": "lidl",
+   "buy": "1 sachet de 1 kg",
+   "qty": 1000,
+   "unit": "g",
+   "price": 1.5,
+   "est": true,
+   "promo": null,
+   "per100": {
+    "kcal": 25,
+    "p": 3,
+    "l": 0.4,
+    "g": 1.5
+   },
+   "used": 300
+  },
+  {
+   "k": "leg",
+   "name": "Haricots verts",
+   "emoji": "🫛",
+   "rayon": "Surgelés",
+   "store": "lidl",
+   "buy": "1 sachet de 1 kg",
+   "qty": 1000,
+   "unit": "g",
+   "price": 1.7,
+   "est": true,
+   "promo": null,
+   "per100": {
+    "kcal": 35,
+    "p": 2.5,
+    "l": 0.3,
+    "g": 5
+   },
+   "used": 600
+  },
+  {
+   "k": "lentilles",
+   "name": "Lentilles corail",
+   "emoji": "🫘",
+   "rayon": "Épicerie",
+   "store": "lidl",
+   "buy": "1 paquet de 500 g",
+   "qty": 500,
+   "unit": "g",
+   "price": 1.4,
+   "est": true,
+   "promo": null,
+   "per100": {
+    "kcal": 340,
+    "p": 24,
+    "l": 1.5,
+    "g": 50
+   },
+   "used": 290,
+   "alt": {
+    "store": "prointer",
+    "text": "En vrac, compare le prix au kilo"
+   }
+  },
+  {
+   "k": "tomconc",
+   "name": "Tomates concassées",
+   "emoji": "🍅",
+   "rayon": "Épicerie",
+   "store": "lidl",
+   "buy": "2 boîtes de 400 g",
+   "qty": 800,
+   "unit": "g",
+   "price": 1.2,
+   "est": true,
+   "promo": null,
+   "per100": {
+    "kcal": 25,
+    "p": 1.2,
+    "l": 0.2,
+    "g": 4
+   },
+   "used": 790
+  },
+  {
+   "k": "avoine",
+   "name": "Flocons d'avoine",
+   "emoji": "🌾",
+   "rayon": "Épicerie",
+   "store": "lidl",
+   "buy": "1 paquet de 500 g",
+   "qty": 500,
+   "unit": "g",
+   "price": 0.9,
+   "est": true,
+   "promo": null,
+   "per100": {
+    "kcal": 370,
+    "p": 13,
+    "l": 7,
+    "g": 59
+   },
+   "used": 150,
+   "alt": {
+    "store": "kehl",
+    "text": "500 g (~0,69 €)"
+   }
+  },
+  {
+   "k": "pain",
+   "name": "Pain complet tranché",
+   "emoji": "🍞",
+   "rayon": "Épicerie",
+   "store": "lidl",
+   "buy": "1 paquet de 500 g",
+   "qty": 500,
+   "unit": "g",
+   "price": 1.3,
+   "est": true,
+   "promo": null,
+   "per100": {
+    "kcal": 250,
+    "p": 9,
+    "l": 3,
+    "g": 45
+   },
+   "used": 240,
+   "alt": {
+    "store": "kehl",
+    "text": "Toast complet 750 g (~1,19 €)"
+   }
+  },
+  {
+   "k": "noix",
+   "name": "Cerneaux de noix",
+   "emoji": "🌰",
+   "rayon": "Épicerie",
+   "store": "lidl",
+   "buy": "1 sachet de 200 g",
+   "qty": 200,
+   "unit": "g",
+   "price": 2.3,
+   "est": true,
+   "promo": null,
+   "per100": {
+    "kcal": 680,
+    "p": 15,
+    "l": 65,
+    "g": 7
+   },
+   "used": 110
+  },
+  {
+   "k": "cannelle",
+   "name": "Cannelle moulue",
+   "emoji": "🫙",
+   "rayon": "Épicerie",
+   "store": "lidl",
+   "buy": "1 petit pot (~30 g)",
+   "qty": 30,
+   "unit": "g",
+   "price": 1.0,
+   "est": true,
+   "promo": null,
+   "per100": {
+    "kcal": 250,
+    "p": 4,
+    "l": 1.2,
+    "g": 55
+   },
+   "used": 16
+  },
+  {
+   "k": "pomme",
+   "name": "Pommes",
+   "emoji": "🍎",
+   "rayon": "Fruits & légumes",
+   "store": "lidl",
+   "buy": "1 sachet de 2 kg",
+   "qty": 2000,
+   "unit": "g",
+   "price": 3.0,
+   "est": true,
+   "promo": null,
+   "per100": {
+    "kcal": 52,
+    "p": 0.3,
+    "l": 0.2,
+    "g": 12
+   },
+   "used": 1500
+  },
+  {
+   "k": "carotte",
+   "name": "Carottes",
+   "emoji": "🥕",
+   "rayon": "Fruits & légumes",
+   "store": "lidl",
+   "buy": "1 sachet de 1 kg",
+   "qty": 1000,
+   "unit": "g",
+   "price": 0.95,
+   "est": false,
+   "promo": "Promo Lidl Plus",
+   "per100": {
+    "kcal": 41,
+    "p": 0.9,
+    "l": 0.2,
+    "g": 8
+   },
+   "used": 720
+  },
+  {
+   "k": "pdt",
+   "name": "Pommes de terre",
+   "emoji": "🥔",
+   "rayon": "Fruits & légumes",
+   "store": "lidl",
+   "buy": "1 filet de 1 kg",
+   "qty": 1000,
+   "unit": "g",
+   "price": 1.49,
+   "est": false,
+   "promo": "Offre flash",
+   "per100": {
+    "kcal": 80,
+    "p": 2,
+    "l": 0.1,
+    "g": 17
+   },
+   "used": 550
+  },
+  {
+   "k": "chou",
+   "name": "Chou blanc",
+   "emoji": "🥬",
+   "rayon": "Fruits & légumes",
+   "store": "lidl",
+   "buy": "1 chou (~1 kg)",
+   "qty": 1000,
+   "unit": "g",
+   "price": 1.2,
+   "est": true,
+   "promo": null,
+   "per100": {
+    "kcal": 25,
+    "p": 1.3,
+    "l": 0.1,
+    "g": 4
+   },
+   "used": 400
+  },
+  {
+   "k": "riz",
+   "name": "Riz",
+   "emoji": "🍚",
+   "rayon": "Placard",
+   "store": "placard",
+   "buy": "Si tu n'en as plus : 1 kg (~1,30 €)",
+   "qty": null,
+   "unit": "g",
+   "price": null,
+   "est": true,
+   "promo": null,
+   "per100": {
+    "kcal": 355,
+    "p": 8,
+    "l": 1,
+    "g": 78
+   },
+   "used": 225
+  },
+  {
+   "k": "pates",
+   "name": "Pâtes",
+   "emoji": "🍝",
+   "rayon": "Placard",
+   "store": "placard",
+   "buy": "Tu en as déjà",
+   "qty": null,
+   "unit": "g",
+   "price": null,
+   "est": true,
+   "promo": null,
+   "per100": {
+    "kcal": 350,
+    "p": 13,
+    "l": 2.5,
+    "g": 64
+   },
+   "used": 140
+  },
+  {
+   "k": "oignon",
+   "name": "Oignons",
+   "emoji": "🧅",
+   "rayon": "Placard",
+   "store": "placard",
+   "buy": "Si tu n'en as plus : 1 kg (~1,20 €)",
+   "qty": null,
+   "unit": "g",
+   "price": null,
+   "est": true,
+   "promo": null,
+   "per100": {
+    "kcal": 40,
+    "p": 1.1,
+    "l": 0.1,
+    "g": 9
+   },
+   "used": 200,
+   "alt": {
+    "store": "prointer",
+    "text": "En vrac"
+   }
+  },
+  {
+   "k": "huile",
+   "name": "Huile de colza",
+   "emoji": "🫒",
+   "rayon": "Placard",
+   "store": "placard",
+   "buy": "Si tu n'en as plus : 1 L (~2,30 €)",
+   "qty": null,
+   "unit": "g",
+   "price": null,
+   "est": true,
+   "promo": null,
+   "per100": {
+    "kcal": 900,
+    "p": 0,
+    "l": 100,
+    "g": 0
+   },
+   "used": 79
+  }
+ ],
+ "tips": [
+  "Pèse tout cru, comme indiqué. Si un poids ne tombe pas juste, à 10 g près, ce n'est pas grave.",
+  "Ta balance ne marche plus : mesure ton tour de taille au nombril chaque lundi matin.",
+  "Vitamine C un peu juste : ajoute 1 orange ou 2 clémentines par jour si tu peux.",
+  "Vitamine D en hiver : demande à ton médecin ou à un pharmacien."
+ ]
+}

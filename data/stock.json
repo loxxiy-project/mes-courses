@@ -1,0 +1,150 @@
+{
+ "updated": "2026-12-14",
+ "week": "2026-12-15",
+ "items": [
+  {
+   "k": "avoine",
+   "name": "Flocons d'avoine",
+   "emoji": "🌾",
+   "qty": 350,
+   "unit": "g",
+   "note": "Reste prévu samedi soir",
+   "updated": "2026-12-14"
+  },
+  {
+   "k": "cannelle",
+   "name": "Cannelle moulue",
+   "emoji": "🫙",
+   "qty": 14,
+   "unit": "g",
+   "note": "Reste prévu samedi soir",
+   "updated": "2026-12-14"
+  },
+  {
+   "k": "carotte",
+   "name": "Carottes",
+   "emoji": "🥕",
+   "qty": 280,
+   "unit": "g",
+   "note": "Reste prévu samedi soir",
+   "updated": "2026-12-14"
+  },
+  {
+   "k": "chou",
+   "name": "Chou blanc",
+   "emoji": "🥬",
+   "qty": 600,
+   "unit": "g",
+   "note": "Reste prévu samedi soir",
+   "updated": "2026-12-14"
+  },
+  {
+   "k": "dahl-congele",
+   "name": "Dahl congelé",
+   "emoji": "🍲",
+   "qty": 1,
+   "unit": "portion",
+   "note": "Repas de secours",
+   "updated": "2026-12-14"
+  },
+  {
+   "k": "dinde-congelee",
+   "name": "Dinde crue congelée",
+   "emoji": "🍗",
+   "qty": 200,
+   "unit": "g",
+   "note": "1 portion au congélateur",
+   "updated": "2026-12-14"
+  },
+  {
+   "k": "epinards",
+   "name": "Épinards en galets",
+   "emoji": "🥬",
+   "qty": 700,
+   "unit": "g",
+   "note": "Reste prévu samedi soir",
+   "updated": "2026-12-14"
+  },
+  {
+   "k": "fb0",
+   "name": "Fromage blanc 0 %",
+   "emoji": "🥣",
+   "qty": 350,
+   "unit": "g",
+   "note": "Reste prévu samedi soir",
+   "updated": "2026-12-14"
+  },
+  {
+   "k": "lait",
+   "name": "Lait demi-écrémé",
+   "emoji": "🥛",
+   "qty": 250,
+   "unit": "ml",
+   "note": "Bouteille ouverte : à finir d'ici dimanche",
+   "updated": "2026-12-14"
+  },
+  {
+   "k": "leg",
+   "name": "Haricots verts",
+   "emoji": "🫛",
+   "qty": 400,
+   "unit": "g",
+   "note": "Reste prévu samedi soir",
+   "updated": "2026-12-14"
+  },
+  {
+   "k": "lentilles",
+   "name": "Lentilles corail",
+   "emoji": "🫘",
+   "qty": 210,
+   "unit": "g",
+   "note": "Reste prévu samedi soir",
+   "updated": "2026-12-14"
+  },
+  {
+   "k": "noix",
+   "name": "Cerneaux de noix",
+   "emoji": "🌰",
+   "qty": 90,
+   "unit": "g",
+   "note": "Reste prévu samedi soir",
+   "updated": "2026-12-14"
+  },
+  {
+   "k": "oeuf",
+   "name": "Œufs",
+   "emoji": "🥚",
+   "qty": 4,
+   "unit": "œufs",
+   "note": "Reste prévu samedi soir",
+   "updated": "2026-12-14"
+  },
+  {
+   "k": "pain",
+   "name": "Pain complet tranché",
+   "emoji": "🍞",
+   "qty": 260,
+   "unit": "g",
+   "note": "Reste prévu samedi soir",
+   "updated": "2026-12-14"
+  },
+  {
+   "k": "pdt",
+   "name": "Pommes de terre",
+   "emoji": "🥔",
+   "qty": 450,
+   "unit": "g",
+   "note": "Reste prévu samedi soir",
+   "updated": "2026-12-14"
+  },
+  {
+   "k": "pomme",
+   "name": "Pommes",
+   "emoji": "🍎",
+   "qty": 500,
+   "unit": "g",
+   "note": "Reste prévu samedi soir",
+   "updated": "2026-12-14"
+  }
+ ]
+}
