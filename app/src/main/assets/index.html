@@ -91,6 +91,17 @@ nav button{border:0;background:none;color:var(--mute);font:600 13px Archivo,sans
 nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2}
 nav button[aria-current=page]{color:var(--green)}
 .status{font-size:14px;color:var(--mute);margin:8px 0}
+.item .pic img,.emo img{width:100%;height:100%;object-fit:contain;border-radius:inherit;background:#fff}
+.scanbtn{border:1.5px solid var(--green);background:transparent;color:var(--green);border-radius:12px;padding:8px 12px;font:600 15px Archivo,sans-serif;min-height:44px;cursor:pointer;margin-right:8px}
+.mine{font-size:14px;margin-top:6px;padding:6px 10px;border-radius:10px;background:color-mix(in srgb,var(--green) 12%,var(--bg))}
+.adj{font-size:12px;color:var(--green);font-weight:600;display:block;text-align:right}
+.sheet{position:fixed;inset:0;z-index:20;background:#0008;display:flex;align-items:flex-end;justify-content:center}
+.sheet>div{background:var(--bg);color:var(--ink);width:100%;max-width:760px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px max(4vw,16px) calc(20px + env(safe-area-inset-bottom,0px))}
+.sheet .ph{width:120px;height:120px;border-radius:16px;background:#fff;display:grid;place-items:center;font-size:56px;margin:0 auto 10px;overflow:hidden}
+.sheet .ph img{width:100%;height:100%;object-fit:contain}
+.verdict{font-size:20px;font-weight:800;margin:10px 0}
+.verdict.ok{color:var(--green)}.verdict.ko{color:var(--red)}
+.btns{display:grid;gap:8px;margin-top:14px}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style></head><body>
 <header><div class="wrap"><h1>Mes courses sèche</h1><small id="wk">Chargement…</small></div></header>
@@ -112,6 +123,10 @@ const S={tab:'jour',day:null,shop:'lidl',week:null,checks:{bought:{},done:{}},ch
 try{const t=localStorage.getItem('tab');if(t)S.tab=t;}catch(e){}
 const localDate=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const itemMap=()=>Object.fromEntries((S.week?.items||[]).map(i=>[i.k,i]));
+const PROD=()=>{try{return JSON.parse(localStorage.getItem('produits')||'{}')}catch(e){return {}}};
+const factor=k=>{const c=PROD()[k];return c&&c.factor?c.factor:1};
+const adjG=(k,g)=>{const f=factor(k);if(f===1)return g;const v=g*f;return v<20?Math.round(v):Math.round(v/5)*5};
+const picHTML=i=>{const c=PROD()[i.k];const src=(c&&c.img)||i.img;return src&&/^https:\/\//.test(src)?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(i.emoji||'')}'))">`:esc(i.emoji||'•')};
 const fmtQ=(it,g)=>{if(it&&it.piece)return Math.round(g/it.piece)+' '+it.pieceName+(Math.round(g/it.piece)>1?'s':'');return Math.round(g)+' '+(it?.unit==='ml'?'ml':'g')};
 
 function setTab(t){S.tab=t;try{localStorage.setItem('tab',t)}catch(e){}document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===t?'page':'false'));render();window.scrollTo(0,0)}
@@ -137,7 +152,7 @@ function vJour(app){
  if(d.note)h+=`<div class="note">${esc(d.note)}</div>`;
  if(S.week.prep&&date===S.week.start)h+=`<details class="card"><summary>🔪 Meal prep · ${esc(S.week.prep.when)}</summary><ol class="steps">${S.week.prep.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></details>`;
  h+=d.meals.map(m=>`<article class="meal${done[m.id]?' done':''}"><div class="mhead"><div><div class="slot">${esc(m.slot)}</div><h3>${esc(m.name)}</h3><div class="badges"><span class="bdg">${esc(m.kcal)} kcal</span><span class="bdg r">${esc(m.p)} g prot.</span><span class="bdg">L ${esc(m.l)} g</span><span class="bdg">G ${esc(m.gl)} g</span></div></div><label class="tick"><input type="checkbox" data-done="${esc(m.id)}" ${done[m.id]?'checked':''} ${S.checksReady?'':'disabled'}>Fait</label></div>
- <ul class="ing">${m.ing.map(x=>{const it=IM[x.k]||{};return `<li><span class="emo">${esc(it.emoji||'•')}</span><span>${esc(it.name||x.k)}</span><span class="g">${esc(fmtQ(it,x.g))}</span></li>`}).join('')}</ul>
+ <ul class="ing">${m.ing.map(x=>{const it=IM[x.k]||{};const g2=adjG(x.k,x.g);return `<li><span class="emo">${picHTML(it.k?it:{k:x.k,emoji:'•'})}</span><span>${esc(it.name||x.k)}</span><span class="g">${esc(fmtQ(it,g2))}${g2!==x.g?'<span class="adj">ajusté à ton produit</span>':''}</span></li>`}).join('')}</ul>
  <details><summary>Recette</summary><ol class="steps">${m.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></details></article>`).join('');
  app.innerHTML=h;
  app.querySelectorAll('[data-day]').forEach(b=>b.addEventListener('click',()=>{S.day=b.dataset.day;render()}));
@@ -161,8 +176,9 @@ function vCourses(app){
   h+=`<div class="rayon">Chez toi (à racheter s'il n'en reste plus)</div>`+pl.map(card).join('');
  }
  app.innerHTML=h;
- function card(i){const left=i.qty!=null?Math.max(0,i.qty-i.used):null;const n=i.per100;return `<div class="item${b[i.k]?' got':''}"><div class="pic">${esc(i.emoji)}</div><div><div class="row"><h3>${esc(i.name)}</h3><span class="price">${i.price!=null?(i.est?'~':'')+esc(eur(i.price)):''}</span></div><div>${esc(i.buy)}</div>${i.promo?`<div class="promo">${esc(i.promo)}</div>`:''}<div class="nut">Pour 100 ${i.unit==='ml'?'ml':'g'} : ${esc(fr(n.kcal))} kcal · ${esc(fr(n.p))} g prot. · ${esc(fr(n.l))} g lip. · ${esc(fr(n.g))} g gluc.</div><div class="nut">Utilisé cette semaine : ${esc(fmtQ(i,i.used))}${left!=null?' · reste '+esc(fmtQ(i,left)):''}</div>${i.store!=='placard'?`<label class="tick"><input type="checkbox" data-buy="${esc(i.k)}" ${b[i.k]?'checked':''} ${S.checksReady?'':'disabled'}>Dans le panier</label>`:''}</div></div>`}
+ function card(i){const left=i.qty!=null?Math.max(0,i.qty-i.used):null;const n=i.per100;const c=PROD()[i.k];return `<div class="item${b[i.k]?' got':''}"><div class="pic">${picHTML(i)}</div><div><div class="row"><h3>${esc(i.name)}</h3><span class="price">${i.price!=null?(i.est?'~':'')+esc(eur(i.price)):''}</span></div><div>${esc(i.buy)}</div>${i.promo?`<div class="promo">${esc(i.promo)}</div>`:''}<div class="nut">Pour 100 ${i.unit==='ml'?'ml':'g'} : ${esc(fr(n.kcal))} kcal · ${esc(fr(n.p))} g prot. · ${esc(fr(n.l))} g lip. · ${esc(fr(n.g))} g gluc.</div><div class="nut">Utilisé cette semaine : ${esc(fmtQ(i,i.used))}${left!=null?' · reste '+esc(fmtQ(i,left)):''}</div>${c?`<div class="mine">Ton produit : <b>${esc(c.name)}</b>${c.factor!==1?' · grammages ajustés (×'+esc(fr(Math.round(c.factor*100)/100))+')':''}</div>`:''}<div class="row" style="justify-content:flex-start;align-items:center">${HAS_SCAN?`<button class="scanbtn" data-scan="${esc(i.k)}">📷 Scanner</button>`:''}${i.store!=='placard'?`<label class="tick"><input type="checkbox" data-buy="${esc(i.k)}" ${b[i.k]?'checked':''} ${S.checksReady?'':'disabled'}>Dans le panier</label>`:''}</div></div></div>`}
  app.querySelectorAll('[data-shop]').forEach(x=>x.addEventListener('click',()=>{S.shop=x.dataset.shop;render()}));
+ app.querySelectorAll('[data-scan]').forEach(x=>x.addEventListener('click',()=>startScan(x.dataset.scan)));
  app.querySelectorAll('[data-buy]').forEach(c=>c.addEventListener('change',()=>{const v={...(S.checks.bought||{})};if(c.checked)v[c.dataset.buy]=true;else delete v[c.dataset.buy];S.checks={...S.checks,bought:v};saveChecks();render()}));
 }
 
@@ -219,6 +235,12 @@ function saveStock(k,qty){if(!S.week||!Number.isFinite(qty))return;const id=S.we
 function addStock(item){const id=S.week.id;const added=ls.get('stockAdded-'+id,{});added[item.k]=item;ls.set('stockAdded-'+id,added);S.stock=S.stock.filter(s=>s.k!==item.k).concat([item]);queueSync();render()}
 function queueSync(){clearTimeout(syncT);syncT=setTimeout(syncStock,1500)}
 const b64=s=>btoa(unescape(encodeURIComponent(s)));
+async function syncFile(path,obj,msg){
+ const tok=ls.get('ghToken','');if(!tok)return false;
+ const url='https://api.github.com/repos/'+CFG.owner+'/'+CFG.repo+'/contents/'+path;const H={Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'};
+ try{let sha;const g=await fetch(url+'?ref='+(CFG.branch||'main'),{headers:H,cache:'no-store'});if(g.ok)sha=(await g.json()).sha;
+  const body={message:msg,content:b64(JSON.stringify(obj,null,1)),branch:CFG.branch||'main'};if(sha)body.sha=sha;
+  const p=await fetch(url,{method:'PUT',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify(body)});return p.ok}catch(e){return false}}
 async function syncStock(){
  const tok=ls.get('ghToken','');if(!tok){S.sync='Stock gardé sur ton téléphone. Ajoute ton jeton GitHub (onglet Semaine) pour que Claude le voie.';return}
  const url='https://api.github.com/repos/'+CFG.owner+'/'+CFG.repo+'/contents/data/stock.json';
@@ -230,6 +252,37 @@ async function syncStock(){
  }catch(e){S.sync="Pas de connexion : le stock sera envoyé à la prochaine modification."}
  if(S.tab==='semaine')render();
 }
+var HAS_SCAN=!!(window.Android&&window.Android.scan);
+let scanFor=null;
+function startScan(k){scanFor=k;try{window.Android.scan()}catch(e){}}
+function sheet(html){closeSheet();const d=document.createElement('div');d.className='sheet';d.id='sheet';d.innerHTML='<div>'+html+'</div>';d.addEventListener('click',e=>{if(e.target===d)closeSheet()});document.body.appendChild(d);return d}
+function closeSheet(){const o=document.getElementById('sheet');if(o)o.remove()}
+const num=v=>{const n=Number(v);return Number.isFinite(n)?n:null};
+window.onScan=async code=>{
+ const k=scanFor;if(!code||!k||!S.week)return;const it=S.week.items.find(i=>i.k===k);if(!it)return;const e=it.per100;
+ sheet(`<div class="ph">${esc(it.emoji)}</div><p style="text-align:center">Recherche du produit ${esc(code)}…</p>`);
+ let prod=null;
+ try{const r=await fetch('https://world.openfoodfacts.org/api/v2/product/'+encodeURIComponent(code)+'.json?fields=product_name,brands,quantity,image_front_small_url,image_front_url,nutriments',{cache:'no-store'});if(r.ok){const j=await r.json();if(j.status===1||j.product)prod=j.product}}catch(err){}
+ const n=prod&&prod.nutriments||{};
+ const got={kcal:num(n['energy-kcal_100g']),p:num(n.proteins_100g),l:num(n.fat_100g),g:num(n.carbohydrates_100g)};
+ if(!prod||got.kcal==null||got.p==null){
+  const d=sheet(`<div class="ph">${esc(it.emoji)}</div><h3>${prod?esc(prod.product_name||'Produit trouvé'):'Produit inconnu'}</h3><p>${prod?'Ses valeurs nutritionnelles ne sont pas dans la base.':'Ce code-barres n\'est pas dans la base Open Food Facts.'} Regarde l'étiquette : pour <b>${esc(it.name)}</b>, il te faut environ <b>${esc(fr(e.kcal))} kcal</b> et <b>${esc(fr(e.p))} g de protéines</b> pour 100 ${it.unit==='ml'?'ml':'g'}.</p><div class="btns"><button class="btn" id="sx">OK</button></div>`);
+  d.querySelector('#sx').onclick=closeSheet;return}
+ const close=(a,b)=>b===0?Math.abs(a)<2:Math.abs(a-b)/b<=0.15;
+ const ok=close(got.kcal,e.kcal)&&(e.p<2||close(got.p,e.p));
+ let f=e.p>=5&&got.p>0?e.p/got.p:(got.kcal>0?e.kcal/got.kcal:1);f=Math.min(2,Math.max(0.5,f));if(Math.abs(f-1)<0.05||ok)f=1;
+ const name=[prod.product_name,prod.brands].filter(Boolean).join(' · ');const img=prod.image_front_small_url||prod.image_front_url||'';
+ const row=(l,a,b,u)=>`<tr><td>${l}</td><td class="n">${esc(fr(a))} ${u}</td><td class="n">${b==null?'?':esc(fr(Math.round(b*10)/10))+' '+u}</td></tr>`;
+ const d=sheet(`<div class="ph">${/^https:\/\//.test(img)?`<img src="${esc(img)}" alt="">`:esc(it.emoji)}</div><h3 style="text-align:center">${esc(name)}</h3>${prod.quantity?`<p class="mute" style="text-align:center">${esc(prod.quantity)}</p>`:''}
+ <div class="verdict ${ok?'ok':'ko'}">${ok?'✅ C\'est bon, tu peux le prendre.':'⚠️ Pas les mêmes valeurs que prévu.'}</div>
+ <div class="scroll"><table><thead><tr><th>Pour 100 ${it.unit==='ml'?'ml':'g'}</th><th class="n">Prévu</th><th class="n">Ce produit</th></tr></thead><tbody>${row('Calories',e.kcal,got.kcal,'kcal')}${row('Protéines',e.p,got.p,'g')}${row('Lipides',e.l,got.l,'g')}${row('Glucides',e.g,got.g,'g')}</tbody></table></div>
+ ${!ok&&f!==1?`<p>Si tu le prends quand même, l'appli ajuste tes recettes pour garder les mêmes ${e.p>=5?'protéines':'calories'} : <b>×${esc(fr(Math.round(f*100)/100))}</b> sur les grammages de ce produit (par exemple ${esc(fmtQ(it,100))} → ${esc(fmtQ(it,Math.round(100*f)))}).</p>`:''}
+ ${!ok?'<p class="mute">Les lipides ou glucides peuvent aussi changer un peu : regarde si un autre produit du rayon colle mieux.</p>':''}
+ <div class="btns"><button class="btn" id="take">${ok?'Je prends celui-là':'Je le prends quand même'}</button><button class="btn ghost" id="other">Scanner un autre produit</button><button class="btn ghost" id="cancel">Annuler</button></div>`);
+ d.querySelector('#take').onclick=()=>{const P=PROD();P[k]={ean:code,name,img:/^https:\/\//.test(img)?img:'',per100:got,factor:f,date:localDate()};try{localStorage.setItem('produits',JSON.stringify(P))}catch(err){}closeSheet();render();syncFile('data/produits.json',P,'Produits choisis au scan')};
+ d.querySelector('#other').onclick=()=>{closeSheet();startScan(k)};
+ d.querySelector('#cancel').onclick=closeSheet;
+};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 load();
 }

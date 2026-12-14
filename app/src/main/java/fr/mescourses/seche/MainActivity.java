@@ -5,13 +5,36 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
+import com.google.zxing.integration.android.IntentIntegrator;
+import com.google.zxing.integration.android.IntentResult;
+
+import org.json.JSONObject;
+
 public class MainActivity extends Activity {
   private WebView web;
+
+  public class Bridge {
+    @JavascriptInterface
+    public void scan() {
+      runOnUiThread(new Runnable() {
+        @Override
+        public void run() {
+          IntentIntegrator it = new IntentIntegrator(MainActivity.this);
+          it.setDesiredBarcodeFormats(IntentIntegrator.PRODUCT_CODE_TYPES);
+          it.setPrompt("Vise le code-barres du produit");
+          it.setBeepEnabled(false);
+          it.setOrientationLocked(false);
+          it.initiateScan();
+        }
+      });
+    }
+  }
 
   @Override
   protected void onCreate(Bundle savedInstanceState) {
@@ -23,6 +46,7 @@ public class MainActivity extends Activity {
     s.setDomStorageEnabled(true);
     s.setAllowFileAccess(true);
     s.setCacheMode(WebSettings.LOAD_DEFAULT);
+    web.addJavascriptInterface(new Bridge(), "Android");
     web.setWebViewClient(new WebViewClient() {
       @Override
       public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest req) {
@@ -35,6 +59,18 @@ public class MainActivity extends Activity {
     setContentView(web);
     if (savedInstanceState != null) web.restoreState(savedInstanceState);
     else web.loadUrl("file:///android_asset/index.html");
+  }
+
+  @Override
+  protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+    IntentResult r = IntentIntegrator.parseActivityResult(requestCode, resultCode, data);
+    if (r != null) {
+      String code = r.getContents();
+      String js = "window.onScan && window.onScan(" + (code == null ? "null" : JSONObject.quote(code)) + ")";
+      web.evaluateJavascript(js, null);
+      return;
+    }
+    super.onActivityResult(requestCode, resultCode, data);
   }
 
   @Override
